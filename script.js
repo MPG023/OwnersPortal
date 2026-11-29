@@ -290,8 +290,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -2811,11 +2811,11 @@ function fixRecruitStatusTableWidths(prefix) {
     syncedColgroup.replaceChildren(
       ...columnWidths.map((width) => {
         const column = document.createElement("col");
-        column.style.width = `${width}px`;
+        column.style.width = `${(width / totalWidth) * 100}%`;
         return column;
       })
     );
-    table.style.width = `${totalWidth}px`;
+    table.style.width = "100%";
     table.style.tableLayout = "fixed";
   });
 }

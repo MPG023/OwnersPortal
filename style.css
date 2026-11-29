@@ -224,6 +224,7 @@ body {
   border: 1px solid #ddd;
   padding: 12px;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .status-table th {
