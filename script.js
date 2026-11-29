@@ -290,8 +290,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -2748,13 +2748,19 @@ function syncParkingTableToHousing(prefix) {
 
   if (!housingTable || !parkingTable) return;
 
-  const colgroup = Array.from(parkingTable.children).find(
-    (child) => child.tagName === "COLGROUP"
-  );
+  const tables = [housingTable, parkingTable];
+  const getSyncedColgroup = (table) =>
+    Array.from(table.children).find(
+      (child) =>
+        child.tagName === "COLGROUP" &&
+        child.dataset.housingWidthSync === "true"
+    );
 
   if (window.matchMedia("(max-width: 768px)").matches) {
-    if (colgroup?.dataset.housingWidthSync === "true") colgroup.remove();
-    parkingTable.style.removeProperty("table-layout");
+    tables.forEach((table) => {
+      getSyncedColgroup(table)?.remove();
+      table.style.removeProperty("table-layout");
+    });
     return;
   }
 
@@ -2766,21 +2772,23 @@ function syncParkingTableToHousing(prefix) {
 
   if (!totalWidth || columnWidths.some((width) => width <= 0)) return;
 
-  let syncedColgroup = colgroup;
-  if (!syncedColgroup || syncedColgroup.dataset.housingWidthSync !== "true") {
-    syncedColgroup = document.createElement("colgroup");
-    syncedColgroup.dataset.housingWidthSync = "true";
-    parkingTable.insertBefore(syncedColgroup, parkingTable.firstElementChild);
-  }
+  tables.forEach((table) => {
+    let syncedColgroup = getSyncedColgroup(table);
+    if (!syncedColgroup) {
+      syncedColgroup = document.createElement("colgroup");
+      syncedColgroup.dataset.housingWidthSync = "true";
+      table.insertBefore(syncedColgroup, table.firstElementChild);
+    }
 
-  syncedColgroup.replaceChildren(
-    ...columnWidths.map((width) => {
-      const column = document.createElement("col");
-      column.style.width = `${(width / totalWidth) * 100}%`;
-      return column;
-    })
-  );
-  parkingTable.style.tableLayout = "fixed";
+    syncedColgroup.replaceChildren(
+      ...columnWidths.map((width) => {
+        const column = document.createElement("col");
+        column.style.width = `${(width / totalWidth) * 100}%`;
+        return column;
+      })
+    );
+    table.style.tableLayout = "fixed";
+  });
 }
 
 window.addEventListener("resize", () => {
