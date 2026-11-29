@@ -290,8 +290,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -2707,19 +2707,16 @@ function closeDocumentMenu() {
 
 let recruitStatusData = [];
 let recruitStatusLoaded = false;
-let recruitTableWidthCache = new Map();
 
 async function ensureRecruitLoaded() {
   if (recruitStatusLoaded) return;
   try {
     const text = await fetchSecureCsv("recruit");
     recruitStatusData = parseCSV(text).slice(1); // ヘッダー行を除く
-    recruitTableWidthCache.clear();
     recruitStatusLoaded = true;
   } catch (e) {
     console.error("募集状況データの取得に失敗しました：", e);
     recruitStatusData = [];
-    recruitTableWidthCache.clear();
   }
 }
 
@@ -2738,92 +2735,7 @@ function renderRecruitStatusTables(buildingName) {
 
   renderRecruitStatusTable(`${prefix}-housing-table`, housingRows);
   renderRecruitStatusTable(`${prefix}-parking-table`, parkingRows);
-  requestAnimationFrame(() => fixRecruitStatusTableWidths(prefix));
 }
-
-function fixRecruitStatusTableWidths(prefix) {
-  const housingTable = document
-    .getElementById(`${prefix}-housing-table`)
-    ?.closest(".status-table");
-  const parkingTable = document
-    .getElementById(`${prefix}-parking-table`)
-    ?.closest(".status-table");
-
-  if (!housingTable || !parkingTable) return;
-
-  const tables = [housingTable, parkingTable];
-  const getSyncedColgroup = (table) =>
-    Array.from(table.children).find(
-      (child) =>
-        child.tagName === "COLGROUP" &&
-        child.dataset.housingWidthSync === "true"
-    );
-
-  if (window.matchMedia("(max-width: 768px)").matches) {
-    tables.forEach((table) => {
-      getSyncedColgroup(table)?.remove();
-      table.style.removeProperty("table-layout");
-      table.style.removeProperty("width");
-    });
-    return;
-  }
-
-  let columnWidths = recruitTableWidthCache.get(prefix);
-  if (!columnWidths) {
-    tables.forEach((table) => {
-      getSyncedColgroup(table)?.remove();
-      table.style.removeProperty("table-layout");
-      table.style.removeProperty("width");
-    });
-
-    columnWidths = [];
-    tables.forEach((table) => {
-      const rows = [
-        Array.from(table.querySelectorAll("thead th")),
-        ...Array.from(
-          table.querySelectorAll("tbody tr:not(.status-empty-row)"),
-          (row) => Array.from(row.cells)
-        )
-      ];
-
-      rows.forEach((cells) => {
-        cells.forEach((cell, index) => {
-          const width = Math.ceil(cell.getBoundingClientRect().width);
-          columnWidths[index] = Math.max(columnWidths[index] || 0, width);
-        });
-      });
-    });
-  }
-
-  const totalWidth = columnWidths.reduce((sum, width) => sum + width, 0);
-
-  if (!totalWidth || columnWidths.some((width) => width <= 0)) return;
-  recruitTableWidthCache.set(prefix, columnWidths);
-
-  tables.forEach((table) => {
-    let syncedColgroup = getSyncedColgroup(table);
-    if (!syncedColgroup) {
-      syncedColgroup = document.createElement("colgroup");
-      syncedColgroup.dataset.housingWidthSync = "true";
-      table.insertBefore(syncedColgroup, table.firstElementChild);
-    }
-
-    syncedColgroup.replaceChildren(
-      ...columnWidths.map((width) => {
-        const column = document.createElement("col");
-        column.style.width = `${(width / totalWidth) * 100}%`;
-        return column;
-      })
-    );
-    table.style.width = "100%";
-    table.style.tableLayout = "fixed";
-  });
-}
-
-window.addEventListener("resize", () => {
-  fixRecruitStatusTableWidths("komatsu");
-  fixRecruitStatusTableWidths("building");
-});
 
 function renderRecruitStatusTable(tbodyId, rows) {
   const tbody = document.getElementById(tbodyId);
@@ -3205,11 +3117,6 @@ function applyFontSize(size) {
     const active = button.dataset.fontSize === validSize;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", active ? "true" : "false");
-  });
-
-  requestAnimationFrame(() => {
-    fixRecruitStatusTableWidths("komatsu");
-    fixRecruitStatusTableWidths("building");
   });
 
   return validSize;

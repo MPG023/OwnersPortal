@@ -231,6 +231,47 @@ body {
   background: #f3f3f3;
 }
 
+@media (min-width: 769px) {
+  .status-table {
+    table-layout: fixed;
+  }
+
+  .status-table th,
+  .status-table td {
+    box-sizing: border-box;
+  }
+
+  .status-table th:nth-child(1),
+  .status-table td:nth-child(1) {
+    width: 11%;
+  }
+
+  .status-table th:nth-child(2),
+  .status-table td:nth-child(2) {
+    width: 15%;
+  }
+
+  .status-table th:nth-child(3),
+  .status-table td:nth-child(3) {
+    width: 15%;
+  }
+
+  .status-table th:nth-child(4),
+  .status-table td:nth-child(4) {
+    width: 19%;
+  }
+
+  .status-table th:nth-child(5),
+  .status-table td:nth-child(5) {
+    width: 18%;
+  }
+
+  .status-table th:nth-child(6),
+  .status-table td:nth-child(6) {
+    width: 22%;
+  }
+}
+
 /* ---------- ボタン ---------- */
 
 .back-btn {
