@@ -1984,7 +1984,7 @@ div {
 }
 
 .property-card {
-  cursor: pointer;
+  /*cursor: pointer;*/
 }
 
 .repair-btn {
