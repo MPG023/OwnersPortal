@@ -4262,4 +4262,10 @@ div {
       text-shadow: none !important;
     }
   }
-}
+@media (min-width: 769px) {
+  .status-table th:nth-child(6),
+  .status-table td:nth-child(6) {
+    text-align: left;
+    }
+  }  
+}  
