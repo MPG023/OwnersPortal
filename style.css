@@ -243,7 +243,7 @@ body {
 
   .status-table th:nth-child(1),
   .status-table td:nth-child(1) {
-    width: 11%;
+    width: 13%;
   }
 
   .status-table th:nth-child(2),
@@ -268,7 +268,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 22%;
+    width: 35%;
   }
 }
 
