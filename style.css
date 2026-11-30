@@ -268,7 +268,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 35%;
+    width: 22%;
   }
 }
 
@@ -4262,10 +4262,13 @@ div {
       text-shadow: none !important;
     }
   }
+}
+
 @media (min-width: 769px) {
-  .status-table th:nth-child(6),
-  .status-table td:nth-child(6) {
-    text-align: left;
-    }
-  }  
-}  
+  .status-table thead th:nth-child(6),
+  .status-table tbody td.status-note-cell,
+  .status-table tbody td.status-note-cell .status-cell-value,
+  .status-table tbody td.status-note-cell a {
+    text-align: left !important;
+  }
+}
