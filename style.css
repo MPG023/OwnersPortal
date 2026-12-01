@@ -268,7 +268,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 22%;
+    width: 35%;
   }
 }
 
