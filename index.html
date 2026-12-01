@@ -104,6 +104,7 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
       <img src="./images/owner-logo.png" alt="オーナーズポータル" onerror="this.style.display='none'">
     </div>
 
+    <h1 class="login-title">オーナーズポータル</h1>
     <p class="login-subtitle">物件オーナー様専用ログイン</p>
 
     <form id="loginForm" autocomplete="on">
@@ -140,6 +141,17 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
       </button>
 
     </form>
+
+    <div class="login-help" aria-label="ログインでお困りの方">
+      <details>
+        <summary>ログインIDをお忘れの方へ</summary>
+        <p>ログインIDはご登録のメールアドレスです。ご不明の場合は管理者へお問い合わせください。</p>
+      </details>
+      <details>
+        <summary>ログインパスワードをお忘れの方へ</summary>
+        <p>パスワードは安全上こちらでは確認できません。管理者へお問い合わせください。</p>
+      </details>
+    </div>
 
     <p class="login-text">
       ログインID、パスワードが不明な場合、管理者にお問い合わせ下さい。
@@ -402,11 +414,12 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
   </section>
 
  <section id="versionHistory" class="page">
-   <div class="notice-page-title">
+   <div class="page-title">
      <span class="material-icons" aria-hidden="true">history</span>
      <h2>バージョン履歴</h2>
    </div>
 
+   <button type="button" class="back-btn" onclick="backHome()">← ホームへ戻る</button>
 
    <p id="versionHistoryStatus" class="version-history-status" role="status" aria-live="polite">
      バージョン履歴を読み込んでいます。
