@@ -2822,7 +2822,7 @@ function createRecruitListingLink(note) {
     label = "ミニミニネットワーク掲載ページを見る";
   } else if (hostname === "able.co.jp" || hostname.endsWith(".able.co.jp")) {
     label = "エイブルネットワーク掲載ページを見る";
-
+　}
   const link = document.createElement("a");
   link.href = url.href;
   link.target = "_blank";
