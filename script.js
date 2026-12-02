@@ -290,8 +290,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -2040,6 +2040,7 @@ function renderNoticeListWithLoading() {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
+  closeIncomeYearPicker();
   closeNoticeYearPicker();
   closeMonthPicker();
 });
@@ -4007,23 +4008,7 @@ async function loadIncome() {
 }
 
 function renderIncome() {
-  const yearSelector = document.getElementById("incomeYear");
-  if (!yearSelector) return;
-
-  const latestSelectableYear = incomeToday.getFullYear();
-  currentIncomeYear = Math.max(
-    INCOME_START_YEAR,
-    Math.min(currentIncomeYear, latestSelectableYear)
-  );
-  yearSelector.replaceChildren();
-
-  for (let year = latestSelectableYear; year >= INCOME_START_YEAR; year--) {
-    const option = document.createElement("option");
-    option.value = String(year);
-    option.textContent = `${year}年`;
-    yearSelector.appendChild(option);
-  }
-  yearSelector.value = String(currentIncomeYear);
+  renderIncomeYearControls();
 
   const list = allIncomeDocs.filter(
     (x) => Number(x.year) === currentIncomeYear
@@ -4076,41 +4061,67 @@ function renderIncomeWithLoading() {
   }, 500);
 }
 
+function renderIncomeYearControls() {
+  const yearEl = document.getElementById("incomeYear");
+  const prevButton = document.getElementById("prevIncomeYearBtn");
+  const nextButton = document.getElementById("nextIncomeYearBtn");
+  const yearGrid = document.getElementById("incomeYearPickerGrid");
+  if (!yearEl || !prevButton || !nextButton || !yearGrid) return;
+
+  const minYear = INCOME_START_YEAR;
+  const maxYear = Math.max(minYear, incomeToday.getFullYear());
+  currentIncomeYear = Math.max(minYear, Math.min(currentIncomeYear, maxYear));
+
+  yearEl.textContent = `${currentIncomeYear}年`;
+  prevButton.disabled = currentIncomeYear <= minYear;
+  nextButton.disabled = currentIncomeYear >= maxYear;
+
+  let html = "";
+  for (let year = minYear; year <= maxYear; year++) {
+    const selected = year === currentIncomeYear;
+    html += `<button type="button" class="year-picker-option${
+      selected ? " selected" : ""
+    }" ${selected ? 'aria-current="true"' : ""} onclick="selectIncomeYear(${year})">${year}年</button>`;
+  }
+  yearGrid.innerHTML = html;
+}
+
+function openIncomeYearPicker() {
+  renderIncomeYearControls();
+  const modal = document.getElementById("incomeYearPickerModal");
+  if (modal) modal.classList.add("open");
+}
+
+function closeIncomeYearPicker() {
+  const modal = document.getElementById("incomeYearPickerModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function changeIncomeYear(diff) {
+  const minYear = INCOME_START_YEAR;
+  const maxYear = Math.max(minYear, incomeToday.getFullYear());
+  const nextYear = currentIncomeYear + diff;
+  if (nextYear < minYear || nextYear > maxYear) return;
+
+  currentIncomeYear = nextYear;
+  renderIncomeWithLoading();
+}
+
 function selectIncomeYear(value) {
   const year = Number(value);
+  const maxYear = Math.max(INCOME_START_YEAR, incomeToday.getFullYear());
   if (
     !Number.isInteger(year) ||
     year < INCOME_START_YEAR ||
-    year > incomeToday.getFullYear()
+    year > maxYear
   ) {
     return;
   }
 
   currentIncomeYear = year;
+  closeIncomeYearPicker();
   renderIncomeWithLoading();
 }
-
-document.getElementById("prevYearBtn").onclick = () => {
-  // 掲載開始年より前へは行けない
-  if (currentIncomeYear <= INCOME_START_YEAR) {
-    return;
-  }
-
-  currentIncomeYear--;
-
-  renderIncomeWithLoading();
-};
-
-document.getElementById("nextYearBtn").onclick = () => {
-  // 今年分までしか進めない（掲載は翌年1月下旬予定）
-  if (currentIncomeYear >= incomeToday.getFullYear()) {
-    return;
-  }
-
-  currentIncomeYear++;
-
-  renderIncomeWithLoading();
-};
 
 document.addEventListener("keydown", function (event) {
   const timeoutPage = document.getElementById("timeoutPage");

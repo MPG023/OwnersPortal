@@ -268,7 +268,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 35%;
+    width: 22%;
   }
 }
 
@@ -2923,26 +2923,6 @@ div {
 
 #incomeYear,
 #noticeYear {
-  border: 2px solid #e60033;
-  border-radius: 6px;
-  font-size: 38px;
-  color: #999;
-}
-
-#incomeYear {
-  width: 100%;
-  height: 70px;
-  box-sizing: border-box;
-  padding: 0 12px;
-  background: #fff;
-  color: #222;
-  font: 700 38px "Noto Sans JP", sans-serif;
-  text-align: center;
-  text-align-last: center;
-  cursor: pointer;
-}
-
-#noticeYear {
   display: flex;
   width: 100%;
   height: 70px;
@@ -2950,12 +2930,16 @@ div {
   align-items: center;
   justify-content: center;
   padding: 0 8px;
+  border: 2px solid #e60033;
+  border-radius: 6px;
   background: #fff;
   color: #222;
-  font-family: "Noto Sans JP", sans-serif;
-  font-weight: 700;
+  font: 700 38px "Noto Sans JP", sans-serif;
+  text-align: center;
+  cursor: pointer;
 }
 
+#incomeYear:hover,
 #noticeYear:hover {
   background: #fff5f7;
 }
@@ -3002,7 +2986,7 @@ div {
   background: #fff5f7;
 }
 
-/* ===== お知らせ：年選択カレンダー ===== */
+/* ===== 年選択カレンダー ===== */
 
 .year-picker-modal {
   display: none;

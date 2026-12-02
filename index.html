@@ -413,7 +413,7 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
   </section>
 
  <section id="versionHistory" class="page">
-   <div class="notice-page-title">
+   <div class="page-title">
      <span class="material-icons" aria-hidden="true">history</span>
      <h2>バージョン履歴</h2>
    </div>
@@ -794,19 +794,23 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
 
     <div class="year-bar">
 
-      <button id="prevYearBtn">
+      <button id="prevIncomeYearBtn" type="button" onclick="changeIncomeYear(-1)">
         ◀ 前年
       </button>
 
-      <select
+      <button
         id="incomeYear"
+        class="year-selector"
+        type="button"
+        onclick="openIncomeYearPicker()"
         aria-label="年間収支内訳書の年を選択"
-        onchange="selectIncomeYear(this.value)"
+        aria-haspopup="dialog"
+        aria-controls="incomeYearPickerModal"
       >
-        <option value="2026">2026年</option>
-      </select>
+        2026年
+      </button>
 
-      <button id="nextYearBtn">
+      <button id="nextIncomeYearBtn" type="button" onclick="changeIncomeYear(1)">
         次年 ▶
       </button>
 
@@ -1987,6 +1991,24 @@ Page 6
         <button type="button" class="year-picker-close" onclick="closeNoticeYearPicker()" aria-label="閉じる">✕</button>
       </div>
       <div id="noticeYearPickerGrid" class="year-picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- 年間収支内訳書：年選択カレンダー -->
+  <div
+    id="incomeYearPickerModal"
+    class="year-picker-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="incomeYearPickerTitle"
+    onclick="if(event.target===this)closeIncomeYearPicker()"
+  >
+    <div class="year-picker-box">
+      <div class="year-picker-header">
+        <span id="incomeYearPickerTitle">表示する年を選択</span>
+        <button type="button" class="year-picker-close" onclick="closeIncomeYearPicker()" aria-label="閉じる">✕</button>
+      </div>
+      <div id="incomeYearPickerGrid" class="year-picker-grid"></div>
     </div>
   </div>
 
