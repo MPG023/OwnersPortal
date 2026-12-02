@@ -231,6 +231,8 @@ body {
   background: #f3f3f3;
 }
 
+/* ---------- 入居募集状況の大きさ ---------- */
+
 @media (min-width: 769px) {
   .status-table {
     table-layout: fixed;
@@ -268,7 +270,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 22%;
+    width: 35%;
   }
 }
 
