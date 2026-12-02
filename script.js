@@ -2815,12 +2815,13 @@ function createRecruitListingLink(note) {
   const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
   let label = `${hostname}の掲載ページを見る`;
   if (hostname === "homes.co.jp" || hostname.endsWith(".homes.co.jp")) {
-    label = "ホームズ掲載ページを見る";
+    label = "ホームズネットワーク掲載ページを見る";
   } else if (hostname === "eheya.net" || hostname.endsWith(".eheya.net")) {
     label = "いい部屋ネット掲載ページを見る";
   } else if (hostname === "minimini.jp" || hostname.endsWith(".minimini.jp")) {
-    label = "ミニミニ掲載ページを見る";
-  }
+    label = "ミニミニネットワーク掲載ページを見る";
+  } else if (hostname === "able.co.jp" || hostname.endsWith(".able.co.jp")) {
+    label = "エイブルネットワーク掲載ページを見る";
 
   const link = document.createElement("a");
   link.href = url.href;
