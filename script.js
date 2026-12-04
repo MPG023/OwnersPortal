@@ -596,8 +596,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   createHomeCards();
 
-  loadHistory();
-
   normalizeNoticeButton();
 
   // Firebaseの認証確認が完了するまでの間、前回のログイン状態を仮表示する
