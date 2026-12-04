@@ -290,8 +290,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -404,7 +404,15 @@ function showDetail(name) {
 // 画面の切り替えは firebase.auth().onAuthStateChanged が一元管理する。
 // login()/logout() はFirebaseへの認証操作のみを行う。
 
-function login() {
+let loginInProgress = false;
+
+async function login() {
+  if (loginInProgress) return;
+  loginInProgress = true;
+
+  const overlay = document.getElementById("loadingOverlay");
+  if (overlay) overlay.style.display = "flex";
+
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   const rememberMe = document.getElementById("rememberMeCheckbox").checked;
@@ -416,20 +424,31 @@ function login() {
     ? firebase.auth.Auth.Persistence.LOCAL
     : firebase.auth.Auth.Persistence.SESSION;
 
-  auth
-    .setPersistence(persistence)
-    .then(() => auth.signInWithEmailAndPassword(email, password))
-    .then(() => {
-      // 入力の手間を減らすため、メールアドレスのみ記憶する（パスワードは保存しない）
-      if (rememberMe) {
-        localStorage.setItem("rememberedEmail", email);
-      } else {
-        localStorage.removeItem("rememberedEmail");
-      }
-    })
-    .catch((error) => {
-      alert("ログイン失敗\n" + error.message);
-    });
+  let loginSucceeded = false;
+  try {
+    // 描画を1フレーム挟み、認証通信の開始前にLoadingを表示する
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    );
+
+    await auth.setPersistence(persistence);
+    await auth.signInWithEmailAndPassword(email, password);
+
+    // 入力の手間を減らすため、メールアドレスのみ記憶する（パスワードは保存しない）
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", email);
+    } else {
+      localStorage.removeItem("rememberedEmail");
+    }
+    loginSucceeded = true;
+  } catch (error) {
+    if (overlay) overlay.style.display = "none";
+    alert("ログイン失敗\n" + error.message);
+  } finally {
+    loginInProgress = false;
+    // 成功時は、認証後のホーム画面切り替えがLoadingを閉じる
+    if (!loginSucceeded && overlay) overlay.style.display = "none";
+  }
 }
 
 // フォーム送信として扱うことで、ブラウザ標準の「パスワードを保存しますか？」を
@@ -2813,14 +2832,13 @@ function createRecruitListingLink(note) {
   const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
   let label = `${hostname}の掲載ページを見る`;
   if (hostname === "homes.co.jp" || hostname.endsWith(".homes.co.jp")) {
-    label = "ホームズネットワーク掲載ページを見る";
+    label = "ホームズ掲載ページを見る";
   } else if (hostname === "eheya.net" || hostname.endsWith(".eheya.net")) {
     label = "いい部屋ネット掲載ページを見る";
   } else if (hostname === "minimini.jp" || hostname.endsWith(".minimini.jp")) {
-    label = "ミニミニネットワーク掲載ページを見る";
-  } else if (hostname === "able.co.jp" || hostname.endsWith(".able.co.jp")) {
-    label = "エイブルネットワーク掲載ページを見る";
-　}
+    label = "ミニミニ掲載ページを見る";
+  }
+
   const link = document.createElement("a");
   link.href = url.href;
   link.target = "_blank";
@@ -4121,23 +4139,6 @@ function selectIncomeYear(value) {
   closeIncomeYearPicker();
   renderIncomeWithLoading();
 }
-
-document.addEventListener("keydown", function (event) {
-  const timeoutPage = document.getElementById("timeoutPage");
-  if (timeoutPage && timeoutPage.style.display !== "none") return;
-
-  if (event.key === "Enter") {
-    const loginPage = document.getElementById("loginPage");
-
-    if (loginPage && loginPage.style.display !== "none") {
-      // Loading表示
-      document.getElementById("loadingOverlay").style.display = "flex";
-
-      // ログイン実行
-      login();
-    }
-  }
-});
 
 // 保存された文字サイズをページ表示時に適用
 applyFontSize(localStorage.getItem("ownersPortalFontSize") || "small");
