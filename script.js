@@ -149,6 +149,9 @@ const INSPECTION_REPORT_API_URL = "https://script.google.com/macros/s/AKfycbzXpk
 // Deploy Inquiry.gs as a web app and paste its URL here.
 const INQUIRY_API_URL = "https://script.google.com/macros/s/AKfycbxYgwMrupg8auqVVugdepmoOsAZFoJ5KFG30IJxGyhwWbwzarBoqJ9eOBUBV_ZivCVwbQ/exec";
 
+// Deploy Receipts.gs as a separate web app and paste its URL here.
+const RECEIPTS_API_URL = "";
+
 // type: "notices" / "recruit" / "documents" / "repair" / "incomeStatement" /
 //       "constructionStatus"
 
@@ -290,8 +293,8 @@ const properties = {
     contract: "フルパッケージ",
     office: "松本",
     staff: "鈴木  　康治",
-    inspectionDate: "2026/11/27",
-    cleaningDate: "2026/11/09",
+    inspectionDate: "2026/09/29",
+    cleaningDate: "2026/11/9",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
@@ -404,7 +407,15 @@ function showDetail(name) {
 // 画面の切り替えは firebase.auth().onAuthStateChanged が一元管理する。
 // login()/logout() はFirebaseへの認証操作のみを行う。
 
-function login() {
+let loginInProgress = false;
+
+async function login() {
+  if (loginInProgress) return;
+  loginInProgress = true;
+
+  const overlay = document.getElementById("loadingOverlay");
+  if (overlay) overlay.style.display = "flex";
+
   const email = document.getElementById("email").value;
   const password = document.getElementById("password").value;
   const rememberMe = document.getElementById("rememberMeCheckbox").checked;
@@ -416,20 +427,31 @@ function login() {
     ? firebase.auth.Auth.Persistence.LOCAL
     : firebase.auth.Auth.Persistence.SESSION;
 
-  auth
-    .setPersistence(persistence)
-    .then(() => auth.signInWithEmailAndPassword(email, password))
-    .then(() => {
-      // 入力の手間を減らすため、メールアドレスのみ記憶する（パスワードは保存しない）
-      if (rememberMe) {
-        localStorage.setItem("rememberedEmail", email);
-      } else {
-        localStorage.removeItem("rememberedEmail");
-      }
-    })
-    .catch((error) => {
-      alert("ログイン失敗\n" + error.message);
-    });
+  let loginSucceeded = false;
+  try {
+    // 描画を1フレーム挟み、認証通信の開始前にLoadingを表示する
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))
+    );
+
+    await auth.setPersistence(persistence);
+    await auth.signInWithEmailAndPassword(email, password);
+
+    // 入力の手間を減らすため、メールアドレスのみ記憶する（パスワードは保存しない）
+    if (rememberMe) {
+      localStorage.setItem("rememberedEmail", email);
+    } else {
+      localStorage.removeItem("rememberedEmail");
+    }
+    loginSucceeded = true;
+  } catch (error) {
+    if (overlay) overlay.style.display = "none";
+    alert("ログイン失敗\n" + error.message);
+  } finally {
+    loginInProgress = false;
+    // 成功時は、認証後のホーム画面切り替えがLoadingを閉じる
+    if (!loginSucceeded && overlay) overlay.style.display = "none";
+  }
 }
 
 // フォーム送信として扱うことで、ブラウザ標準の「パスワードを保存しますか？」を
@@ -1005,6 +1027,10 @@ function showPage(pageId) {
 
       if (pageId === "paymentPage") {
         loadPayments();
+      }
+
+      if (pageId === "receiptsPage") {
+        await loadReceipts();
       }
 
       if (pageId === "komatsu-status") {
@@ -2038,6 +2064,7 @@ function renderNoticeListWithLoading() {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
+  closeReceiptYearPicker();
   closeIncomeYearPicker();
   closeNoticeYearPicker();
   closeMonthPicker();
@@ -2813,14 +2840,13 @@ function createRecruitListingLink(note) {
   const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
   let label = `${hostname}の掲載ページを見る`;
   if (hostname === "homes.co.jp" || hostname.endsWith(".homes.co.jp")) {
-    label = "ホームズネットワーク掲載ページを見る";
+    label = "ホームズ掲載ページを見る";
   } else if (hostname === "eheya.net" || hostname.endsWith(".eheya.net")) {
     label = "いい部屋ネット掲載ページを見る";
   } else if (hostname === "minimini.jp" || hostname.endsWith(".minimini.jp")) {
-    label = "ミニミニネットワーク掲載ページを見る";
-  } else if (hostname === "able.co.jp" || hostname.endsWith(".able.co.jp")) {
-    label = "エイブルネットワーク掲載ページを見る";
-　}
+    label = "ミニミニ掲載ページを見る";
+  }
+
   const link = document.createElement("a");
   link.href = url.href;
   link.target = "_blank";
@@ -4122,22 +4148,286 @@ function selectIncomeYear(value) {
   renderIncomeWithLoading();
 }
 
-document.addEventListener("keydown", function (event) {
-  const timeoutPage = document.getElementById("timeoutPage");
-  if (timeoutPage && timeoutPage.style.display !== "none") return;
+// ===== 領収書照会 =====
 
-  if (event.key === "Enter") {
-    const loginPage = document.getElementById("loginPage");
+const RECEIPTS_CACHE_KEY = "cachedReceipts";
+const RECEIPTS_RETRY_COUNT = 3;
+let allReceipts = [];
+let receiptsLoaded = false;
+let receiptsLoading = false;
+let currentReceiptYear = 2026;
 
-    if (loginPage && loginPage.style.display !== "none") {
-      // Loading表示
-      document.getElementById("loadingOverlay").style.display = "flex";
+function normalizeReceiptRows(rows) {
+  if (!Array.isArray(rows)) {
+    throw new Error("領収書APIのデータ形式が正しくありません。");
+  }
 
-      // ログイン実行
-      login();
+  return rows.map((item, index) => {
+    if (!item || typeof item !== "object") {
+      throw new Error(`領収書データの${index + 1}件目が正しくありません。`);
+    }
+
+    const year = String(item.year || "").trim();
+    const title = String(item.title || "").trim();
+    const date = String(item.date || "").trim();
+    const pdf = String(item.pdf || "").trim();
+    let pdfUrl;
+
+    try {
+      pdfUrl = new URL(pdf);
+    } catch {
+      throw new Error(`領収書データの${index + 1}件目のPDF URLが正しくありません。`);
+    }
+
+    if (
+      !/^\d{4}$/.test(year) ||
+      !title ||
+      !date ||
+      (pdfUrl.protocol !== "http:" && pdfUrl.protocol !== "https:")
+    ) {
+      throw new Error(`領収書データの${index + 1}件目に不正な項目があります。`);
+    }
+
+    return { year, title, date, pdf };
+  });
+}
+
+function saveReceiptsCache(data) {
+  try {
+    localStorage.setItem(RECEIPTS_CACHE_KEY, JSON.stringify(data));
+  } catch (error) {
+    console.warn("領収書データのキャッシュ保存に失敗しました。", error);
+  }
+}
+
+function loadReceiptsCache() {
+  try {
+    const raw = localStorage.getItem(RECEIPTS_CACHE_KEY);
+    return raw ? normalizeReceiptRows(JSON.parse(raw)) : null;
+  } catch (error) {
+    console.warn("領収書データのキャッシュを読み込めませんでした。", error);
+    return null;
+  }
+}
+
+async function fetchReceiptsOnce(idToken) {
+  const response = await fetch(RECEIPTS_API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "list", idToken }),
+    cache: "no-store"
+  });
+  const responseText = await response.text();
+  let result;
+
+  try {
+    result = JSON.parse(responseText);
+  } catch {
+    throw new Error("領収書APIが正しい応答を返しませんでした。");
+  }
+
+  if (!response.ok || !result || result.ok !== true) {
+    throw new Error(
+      result && result.message
+        ? result.message
+        : "領収書APIとの通信に失敗しました。"
+    );
+  }
+
+  return normalizeReceiptRows(result.receipts);
+}
+
+function getReceiptYearBounds() {
+  const availableYears = allReceipts
+    .map((receipt) => Number(receipt.year))
+    .filter((year) => Number.isInteger(year));
+  const thisYear = new Date().getFullYear();
+
+  return {
+    minYear: Math.min(thisYear, ...availableYears),
+    maxYear: Math.max(thisYear, ...availableYears)
+  };
+}
+
+function renderReceiptYearControls() {
+  const yearEl = document.getElementById("receiptYear");
+  const prevButton = document.getElementById("prevReceiptYearBtn");
+  const nextButton = document.getElementById("nextReceiptYearBtn");
+  const yearGrid = document.getElementById("receiptYearPickerGrid");
+  if (!yearEl || !prevButton || !nextButton || !yearGrid) return;
+
+  const { minYear, maxYear } = getReceiptYearBounds();
+  currentReceiptYear = Math.max(
+    minYear,
+    Math.min(currentReceiptYear, maxYear)
+  );
+
+  yearEl.textContent = `${currentReceiptYear}年`;
+  prevButton.disabled = currentReceiptYear <= minYear;
+  nextButton.disabled = currentReceiptYear >= maxYear;
+
+  let html = "";
+  for (let year = minYear; year <= maxYear; year++) {
+    const selected = year === currentReceiptYear;
+    html += `<button type="button" class="year-picker-option${
+      selected ? " selected" : ""
+    }" ${selected ? 'aria-current="true"' : ""} onclick="selectReceiptYear(${year})">${year}年</button>`;
+  }
+  yearGrid.innerHTML = html;
+}
+
+function renderReceipts() {
+  const tbody = document.getElementById("receiptTableBody");
+  const status = document.getElementById("receiptStatus");
+  if (!tbody || !status) return;
+
+  renderReceiptYearControls();
+  const receipts = allReceipts.filter(
+    (receipt) => Number(receipt.year) === currentReceiptYear
+  );
+  tbody.replaceChildren();
+
+  if (receipts.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+    cell.textContent = "該当する領収書はありません。";
+    row.appendChild(cell);
+    tbody.appendChild(row);
+    status.textContent = `${currentReceiptYear}年の領収書はありません。`;
+    return;
+  }
+
+  receipts.forEach((receipt) => {
+    const row = document.createElement("tr");
+    const titleCell = document.createElement("td");
+    const dateCell = document.createElement("td");
+    const titleLink = document.createElement("a");
+
+    titleLink.className = "document-link";
+    titleLink.href = toDirectPdfUrl(receipt.pdf);
+    titleLink.target = "_blank";
+    titleLink.rel = "noopener noreferrer";
+    titleLink.textContent = receipt.title;
+    titleLink.setAttribute(
+      "aria-label",
+      `${receipt.title}の領収書PDFを開く`
+    );
+    titleCell.appendChild(titleLink);
+    dateCell.textContent = receipt.date;
+    row.append(titleCell, dateCell);
+    tbody.appendChild(row);
+  });
+
+  status.textContent = `${currentReceiptYear}年の領収書を${receipts.length}件表示しています。`;
+}
+
+function openReceiptYearPicker() {
+  renderReceiptYearControls();
+  const modal = document.getElementById("receiptYearPickerModal");
+  if (modal) modal.classList.add("open");
+}
+
+function closeReceiptYearPicker() {
+  const modal = document.getElementById("receiptYearPickerModal");
+  if (modal) modal.classList.remove("open");
+}
+
+function changeReceiptYear(diff) {
+  const { minYear, maxYear } = getReceiptYearBounds();
+  const nextYear = currentReceiptYear + diff;
+  if (nextYear < minYear || nextYear > maxYear) return;
+
+  currentReceiptYear = nextYear;
+  renderReceipts();
+}
+
+function selectReceiptYear(year) {
+  const { minYear, maxYear } = getReceiptYearBounds();
+  if (!Number.isInteger(year) || year < minYear || year > maxYear) return;
+
+  currentReceiptYear = year;
+  closeReceiptYearPicker();
+  renderReceipts();
+}
+
+async function loadReceipts(forceRefresh) {
+  if (receiptsLoading) return;
+
+  const status = document.getElementById("receiptStatus");
+  if (!status || !document.getElementById("receiptTableBody")) return;
+  if (receiptsLoaded && !forceRefresh) {
+    renderReceipts();
+    return;
+  }
+
+  renderReceiptYearControls();
+  if (!forceRefresh) {
+    const cached = loadReceiptsCache();
+    if (cached) {
+      allReceipts = cached;
+      receiptsLoaded = true;
+      renderReceipts();
     }
   }
-});
+
+  receiptsLoading = true;
+  if (!receiptsLoaded) status.textContent = "領収書を読み込んでいます。";
+
+  try {
+    if (!RECEIPTS_API_URL) {
+      throw new Error("領収書APIのURLが設定されていません。");
+    }
+
+    const idToken = auth.currentUser
+      ? await auth.currentUser.getIdToken()
+      : null;
+    if (!idToken) {
+      throw new Error("ログイン状態を確認できません。再度ログインしてください。");
+    }
+
+    let receipts = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < RECEIPTS_RETRY_COUNT; attempt++) {
+      try {
+        receipts = await fetchReceiptsOnce(idToken);
+        lastError = null;
+        break;
+      } catch (error) {
+        lastError = error;
+        if (attempt < RECEIPTS_RETRY_COUNT - 1) {
+          await sleep(PAYMENTS_RETRY_DELAY_MS);
+        }
+      }
+    }
+    if (lastError) throw lastError;
+
+    allReceipts = receipts;
+    receiptsLoaded = true;
+    saveReceiptsCache(receipts);
+    renderReceipts();
+  } catch (error) {
+    console.error("領収書データの取得に失敗しました。", error);
+    if (receiptsLoaded) {
+      renderReceipts();
+      status.textContent =
+        "最新の領収書を取得できなかったため、前回取得した内容を表示しています。";
+      return;
+    }
+
+    status.textContent = RECEIPTS_API_URL
+      ? "領収書を読み込めませんでした。時間をおいて再度お試しください。"
+      : "領収書APIが未設定です。管理者が設定を完了するまでお待ちください。";
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.className = "retry-btn";
+    retryButton.textContent = "再読み込み";
+    retryButton.addEventListener("click", () => loadReceipts(true));
+    status.append(" ", retryButton);
+  } finally {
+    receiptsLoading = false;
+  }
+}
 
 // 保存された文字サイズをページ表示時に適用
 applyFontSize(localStorage.getItem("ownersPortalFontSize") || "small");

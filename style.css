@@ -231,8 +231,6 @@ body {
   background: #f3f3f3;
 }
 
-/* ---------- 入居募集状況の大きさ ---------- */
-
 @media (min-width: 769px) {
   .status-table {
     table-layout: fixed;
@@ -270,7 +268,7 @@ body {
 
   .status-table th:nth-child(6),
   .status-table td:nth-child(6) {
-    width: 35%;
+    width: 22%;
   }
 }
 
@@ -2924,7 +2922,8 @@ div {
 }
 
 #incomeYear,
-#noticeYear {
+#noticeYear,
+#receiptYear {
   display: flex;
   width: 100%;
   height: 70px;
@@ -2942,8 +2941,36 @@ div {
 }
 
 #incomeYear:hover,
-#noticeYear:hover {
+#noticeYear:hover,
+#receiptYear:hover {
   background: #fff5f7;
+}
+
+#receiptsPage {
+  padding: 30px;
+  background: #fff;
+}
+
+.receipt-status {
+  min-height: 1.5em;
+  margin: 14px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.receipt-sharing-note {
+  margin: 16px 0 8px;
+  color: #777;
+  font-size: 13px;
+}
+
+.receipt-table td:last-child {
+  text-align: center;
+}
+
+.receipt-table .document-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .month-bar {
@@ -3309,12 +3336,14 @@ div {
   }
 
   #noticeListPage .year-bar,
+  #receiptsPage .year-bar,
   #paymentPage .month-bar {
     grid-template-columns: 78px minmax(0, 1fr) 78px;
     gap: 8px;
   }
 
   #noticeListPage .year-bar button,
+  #receiptsPage .year-bar button,
   #paymentPage .month-bar button {
     height: 48px;
     padding: 0 2px;
@@ -3322,6 +3351,7 @@ div {
   }
 
   #noticeYear,
+  #receiptYear,
   #paymentMonth {
     height: 48px;
     font-size: 22px;
@@ -4161,29 +4191,32 @@ div {
 
 /* ?????????????????????? */
 @media screen and (max-width: 600px) {
-  #paymentPage, #income { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; padding: 16px 14px 100px; overflow-x: hidden; }
+  #paymentPage, #income, #receiptsPage { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; padding: 16px 14px 100px; overflow-x: hidden; }
   #paymentPage .page-title, #income .page-title { display: flex; align-items: flex-start; gap: 10px; min-width: 0; margin: 6px 0 18px; }
   #paymentPage .page-title .material-icons, #income .page-title .material-icons { flex: 0 0 auto; font-size: 26px !important; }
   #paymentPage .page-title h2 { min-width: 0; margin: 0; font-size: clamp(22px, 6vw, 28px) !important; line-height: 1.25; overflow-wrap: anywhere; }
   #income .page-title h2 { min-width: 0; margin: 0; font-size: clamp(20px, 5.4vw, 25px) !important; line-height: 1.3; overflow-wrap: anywhere; }
-  #paymentPage .month-bar, #income .year-bar { display: grid; grid-template-columns: minmax(64px, 78px) minmax(0, 1fr) minmax(64px, 78px); gap: 8px; box-sizing: border-box; width: 100%; margin: 12px 0 16px; }
-  #paymentPage .month-bar button, #income .year-bar button { width: 100%; min-width: 0; height: 48px !important; padding: 0 3px; font-size: 12px !important; white-space: nowrap; }
+  #paymentPage .month-bar, #income .year-bar, #receiptsPage .year-bar { display: grid; grid-template-columns: minmax(64px, 78px) minmax(0, 1fr) minmax(64px, 78px); gap: 8px; box-sizing: border-box; width: 100%; margin: 12px 0 16px; }
+  #paymentPage .month-bar button, #income .year-bar button, #receiptsPage .year-bar button { width: 100%; min-width: 0; height: 48px !important; padding: 0 3px; font-size: 12px !important; white-space: nowrap; }
   #paymentPage #paymentMonth { display: flex; min-width: 0; height: 48px; box-sizing: border-box; align-items: center; justify-content: center; font-size: clamp(17px, 4.5vw, 21px) !important; line-height: 1; white-space: nowrap; }
   #income #incomeYear { min-width: 0; height: 48px; padding: 0 8px; box-sizing: border-box; font-size: clamp(17px, 4.5vw, 21px) !important; }
+  #receiptsPage #receiptYear { min-width: 0; height: 48px; padding: 0 8px; box-sizing: border-box; font-size: clamp(17px, 4.5vw, 21px) !important; }
   #noticeListPage #noticeYear { font-size: clamp(26px, 7vw, 32px) !important; }
   #paymentPage .payment-total { display: flex; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 0 18px; padding: 14px 10px; text-align: center; }
   #paymentPage .payment-label { width: auto; height: auto; font-size: 16px !important; line-height: 1.4; overflow-wrap: anywhere; }
   #paymentPage .payment-price { width: auto; height: auto; max-width: 100%; font-size: clamp(26px, 8vw, 36px) !important; line-height: 1.2; overflow-wrap: anywhere; }
-  #paymentPage .payment-table, #income .payment-table { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px !important; }
-  #paymentPage .payment-table th, #paymentPage .payment-table td, #income .payment-table th, #income .payment-table td { box-sizing: border-box; padding: 9px 6px !important; font-size: 13px !important; line-height: 1.45; overflow-wrap: anywhere; }
+  #paymentPage .payment-table, #income .payment-table, #receiptsPage .payment-table { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px !important; }
+  #paymentPage .payment-table th, #paymentPage .payment-table td, #income .payment-table th, #income .payment-table td, #receiptsPage .payment-table th, #receiptsPage .payment-table td { box-sizing: border-box; padding: 9px 6px !important; font-size: 13px !important; line-height: 1.45; overflow-wrap: anywhere; }
   #paymentPage .payment-table th:nth-child(1), #paymentPage .payment-table td:nth-child(1) { width: 46%; }
   #paymentPage .payment-table th:nth-child(2), #paymentPage .payment-table td:nth-child(2) { width: 27%; text-align: center; }
   #paymentPage .payment-table th:nth-child(3), #paymentPage .payment-table td:nth-child(3) { width: 27%; text-align: right; }
   #income .payment-table th:first-child, #income .payment-table td:first-child { width: 68%; }
   #income .payment-table th:nth-child(2), #income .payment-table td:nth-child(2) { width: 32%; text-align: center; }
   #income .payment-table th, #income .payment-table td { padding: 10px 8px !important; font-size: 14px !important; line-height: 1.5; }
+  #receiptsPage .payment-table th:nth-child(1), #receiptsPage .payment-table td:nth-child(1) { width: 68%; }
+  #receiptsPage .payment-table th:nth-child(2), #receiptsPage .payment-table td:nth-child(2) { width: 32%; text-align: center; }
   #income .notice-page-note { margin: 12px 0; font-size: 13px; line-height: 1.6; }
-  #paymentPage .payment-table .document-link, #income .payment-table .document-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: 13px !important; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
+  #paymentPage .payment-table .document-link, #income .payment-table .document-link, #receiptsPage .payment-table .document-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; font-size: 13px !important; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
   #paymentPage .payment-table .document-link .material-icons, #income .payment-table .document-link .material-icons { flex: 0 0 auto; font-size: 16px !important; }
 }
 

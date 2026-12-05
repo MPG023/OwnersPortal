@@ -413,7 +413,7 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
   </section>
 
  <section id="versionHistory" class="page">
-   <div class="notice-page-title">
+   <div class="page-title">
      <span class="material-icons" aria-hidden="true">history</span>
      <h2>バージョン履歴</h2>
    </div>
@@ -832,6 +832,57 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
       <tbody id="incomeTableBody">
       </tbody>
 
+    </table>
+
+  </section>
+
+  <section id="receiptsPage" class="page">
+
+    <button class="back-btn" type="button" onclick="backHome()">← 戻る</button>
+
+    <div class="notice-page-title">
+      <span class="material-icons" aria-hidden="true">receipt_long</span>
+      <h2>領収書照会</h2>
+    </div>
+
+    <div class="year-bar receipt-year-bar">
+      <button id="prevReceiptYearBtn" type="button" onclick="changeReceiptYear(-1)">
+        ◀ 前年
+      </button>
+
+      <button
+        id="receiptYear"
+        class="year-selector"
+        type="button"
+        onclick="openReceiptYearPicker()"
+        aria-label="領収書の年を選択"
+        aria-haspopup="dialog"
+        aria-controls="receiptYearPickerModal"
+      >
+        2026年
+      </button>
+
+      <button id="nextReceiptYearBtn" type="button" onclick="changeReceiptYear(1)">
+        次年 ▶
+      </button>
+    </div>
+
+    <p class="receipt-sharing-note">
+      掲載された領収書は、ポータルを利用できるすべてのユーザーに表示されます。
+    </p>
+
+    <p id="receiptStatus" class="receipt-status" role="status" aria-live="polite">
+      領収書を読み込んでいます。
+    </p>
+
+    <table class="payment-table receipt-table">
+      <thead>
+        <tr>
+          <th>書類名</th>
+          <th>掲載日</th>
+        </tr>
+      </thead>
+      <tbody id="receiptTableBody"></tbody>
     </table>
 
   </section>
@@ -1955,7 +2006,7 @@ Page 6
         <span>年間収支内訳書</span>
       </button>
 
-      <button class="photo-item" type="button" onclick="closePaymentMenu();alert('領収書照会は2026年11月上旬～2026年12月中旬頃の開始を予定しております。');">
+      <button class="photo-item" type="button" onclick="closePaymentMenu();showPage('receiptsPage');">
         <span class="material-icons">receipt_long</span>
         <span>領収書照会</span>
       </button>
@@ -2009,6 +2060,24 @@ Page 6
         <button type="button" class="year-picker-close" onclick="closeIncomeYearPicker()" aria-label="閉じる">✕</button>
       </div>
       <div id="incomeYearPickerGrid" class="year-picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- 領収書：年選択カレンダー -->
+  <div
+    id="receiptYearPickerModal"
+    class="year-picker-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="receiptYearPickerTitle"
+    onclick="if(event.target===this)closeReceiptYearPicker()"
+  >
+    <div class="year-picker-box">
+      <div class="year-picker-header">
+        <span id="receiptYearPickerTitle">表示する年を選択</span>
+        <button type="button" class="year-picker-close" onclick="closeReceiptYearPicker()" aria-label="閉じる">✕</button>
+      </div>
+      <div id="receiptYearPickerGrid" class="year-picker-grid"></div>
     </div>
   </div>
 
