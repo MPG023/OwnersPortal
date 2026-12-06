@@ -150,7 +150,7 @@ const INSPECTION_REPORT_API_URL = "https://script.google.com/macros/s/AKfycbzXpk
 const INQUIRY_API_URL = "https://script.google.com/macros/s/AKfycbxYgwMrupg8auqVVugdepmoOsAZFoJ5KFG30IJxGyhwWbwzarBoqJ9eOBUBV_ZivCVwbQ/exec";
 
 // Deploy Receipts.gs as a separate web app and paste its URL here.
-const RECEIPTS_API_URL = "";
+const RECEIPTS_API_URL = "https://script.google.com/macros/s/AKfycbxohAHn7Hlrj8Mxj9o0UUyRQwAX8fYT26NKWWIQmi3e9HTP70JLTUSuBC9HHBZZJBFF/exec";
 
 // type: "notices" / "recruit" / "documents" / "repair" / "incomeStatement" /
 //       "constructionStatus"
