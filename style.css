@@ -2960,6 +2960,14 @@ div {
   font-size: 14px;
 }
 
+.receipt-status {
+  min-height: 1.5em;
+  margin: 14px 0;
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+
 .receipt-sharing-note {
   margin: 16px 0 8px;
   color: #777;
