@@ -2176,11 +2176,15 @@ Page 6
       setMenuOpen(false);
       window.logout();
     });
-
     const menuActions = {
       home: () => window.backHome(),
       building: () => window.showPage("buildingInfo"),
-      payment: () => window.openPaymentMenu(),
+      monthly: () => window.showPage("paymentPage"),
+      income: () => {
+        window.showPage("income");
+        window.loadIncome();
+      },
+      receipts: () => window.showPage("receiptsPage"),
       notice: () => window.showPage("noticeListPage"),
       inquiry: () => window.showPage("inquiry"),
       settings: () => window.showPage("ownerInfo")
