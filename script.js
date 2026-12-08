@@ -458,12 +458,24 @@ async function login() {
 // 正しく認識させる（ボタンのクリックイベントだけだと表示されないブラウザが多いため）。
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
-  if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault(); // ページの再読み込みは防ぐ（ログイン処理自体はlogin()で行う）
-      login();
+
+  if (!loginForm) return;
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    login();
+  });
+
+  loginForm
+    .querySelectorAll('input[type="email"], input[type="password"]')
+    .forEach((input) => {
+      input.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing) return;
+
+        e.preventDefault();
+        loginForm.requestSubmit();
+      });
     });
-  }
 });
 
 // ページ読み込み時、記憶されたメールアドレスがあれば入力欄に復元する（パスワードは復元しない）
