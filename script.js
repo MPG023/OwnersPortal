@@ -456,9 +456,9 @@ async function login() {
 
 // フォーム送信として扱うことで、ブラウザ標準の「パスワードを保存しますか？」を
 // 正しく認識させる（ボタンのクリックイベントだけだと表示されないブラウザが多いため）。
+
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
-
   if (!loginForm) return;
 
   loginForm.addEventListener("submit", (e) => {
@@ -473,7 +473,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key !== "Enter" || e.isComposing) return;
 
         e.preventDefault();
-        loginForm.requestSubmit();
+        if (loginForm.reportValidity()) login();
       });
     });
 });
