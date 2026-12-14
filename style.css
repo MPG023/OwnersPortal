@@ -4212,6 +4212,9 @@ div {
   #income #incomeYear { min-width: 0; height: 48px; padding: 0 8px; box-sizing: border-box; font-size: clamp(26px, 4.5vw, 32px) !important; }
   #receiptsPage #receiptYear { min-width: 0; height: 48px; padding: 0 8px; box-sizing: border-box; font-size: clamp(26px, 4.5vw, 32px) !important; }
   #noticeListPage #noticeYear { font-size: clamp(26px, 7vw, 32px) !important; }
+  #income #incomeYear,
+#receiptsPage #receiptYear {
+  font-family: "Noto Sans JP", sans-serif !important; }
   #paymentPage .payment-total { display: flex; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 12px 0 18px; padding: 14px 10px; text-align: center; }
   #paymentPage .payment-label { width: auto; height: auto; font-size: 16px !important; line-height: 1.4; overflow-wrap: anywhere; }
   #paymentPage .payment-price { width: auto; height: auto; max-width: 100%; font-size: clamp(26px, 8vw, 36px) !important; line-height: 1.2; overflow-wrap: anywhere; }
