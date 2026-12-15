@@ -916,8 +916,6 @@ function createHomeCards() {
   window.open(url, "_blank", "noopener,noreferrer");
 }　
               
-            }
-
            <button class="repair-btn"
 onclick="event.stopPropagation();
 openDocumentMenu('${name}');">
