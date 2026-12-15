@@ -899,24 +899,9 @@ function createHomeCards() {
                 建物に関する写真
                 </button>
                 `
+　　　　　　　　}
 
-　　　　　　　　　function openBuildingPanorama() {
-  const panoramaUrls = {
-    "小松住宅": "",
-    "ルミナス・スターズ": ""
-  };
-
-  const url = panoramaUrls[currentPhotoBuilding];
-
-  if (!url) {
-    alert("この建物の360度パノラマURLが設定されていません。");
-    return;
-  }
-
-  window.open(url, "_blank", "noopener,noreferrer");
-}　
-              
-           <button class="repair-btn"
+<button class="repair-btn"
 onclick="event.stopPropagation();
 openDocumentMenu('${name}');">
 建物に関する書類
