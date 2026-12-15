@@ -2168,6 +2168,21 @@ function closePhotoBuildingMenu() {
   const menu = document.getElementById("photo-building-menu");
   if (menu) menu.style.display = "none";
 }
+function openBuildingPanorama() {
+  const panoramaUrls = {
+    "小松住宅": "",
+    "ルミナス・スターズ": ""
+  };
+
+  const url = panoramaUrls[currentPhotoBuilding];
+
+  if (!url) {
+    alert("この建物の360度パノラマURLが設定されていません。");
+    return;
+  }
+
+  window.open(url, "_blank", "noopener,noreferrer");
+}
 
 // ===== 建物定期報告書：建物選択メニュー =====
 
