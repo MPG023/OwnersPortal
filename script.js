@@ -2170,8 +2170,8 @@ function closePhotoBuildingMenu() {
 }
 function openBuildingPanorama() {
   const panoramaUrls = {
-    "小松住宅": "",
-    "ルミナス・スターズ": "https://mpg023.github.io/OwnersPortal/marzipano/"
+    "小松住宅": "https://mpg023.github.io/OwnersPortal/komatsu-housing-panorama/",
+    "ルミナス・スターズ": "https://mpg023.github.io/OwnersPortal/luminous-stars-panorama/"
   };
 
   const url = panoramaUrls[currentPhotoBuilding];
