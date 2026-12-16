@@ -25,14 +25,16 @@
   <p id="error" hidden>この建物の360度パノラマURLが設定されていません。</p>
 
   <script>
-    const tours = {
-      komatsu: "https://mpg023.github.io/OwnersPortal/komatsu-housing-panorama/",
-      luminous: "https://mpg023.github.io/OwnersPortal/luminous-stars-panorama/"
-    };
+   const tours = {
+  "komatsu-housing":
+    "https://mpg023.github.io/OwnersPortal/komatsu-housing-panorama/",
+  "luminous-stars":
+    "https://mpg023.github.io/OwnersPortal/luminous-stars-panorama/"
+};
 
-    const building = new URLSearchParams(location.search).get("building");
-    const tourUrl = tours[building];
-
+const building = new URLSearchParams(location.search).get("building");
+const tourUrl = tours[building];
+    
     if (tourUrl) {
       document.getElementById("panorama").src = tourUrl;
     } else {
