@@ -2168,18 +2168,22 @@ function closePhotoBuildingMenu() {
   const menu = document.getElementById("photo-building-menu");
   if (menu) menu.style.display = "none";
 }
+
 function openBuildingPanorama() {
-  const panoramaUrls = {
-    "小松住宅": "https://mpg023.github.io/OwnersPortal/komatsu-housing-panorama/",
-    "ルミナス・スターズ": "https://mpg023.github.io/OwnersPortal/luminous-stars-panorama/"
+  const buildingKeys = {
+    "小松住宅": "komatsu",
+    "ルミナス・スターズ": "luminous"
   };
 
-  const url = panoramaUrls[currentPhotoBuilding];
+  const buildingKey = buildingKeys[currentPhotoBuilding];
 
-  if (!url) {
+  if (!buildingKey) {
     alert("この建物の360度パノラマURLが設定されていません。");
     return;
   }
+
+  const url =
+    `https://mpg023.github.io/OwnersPortal/panorama.html?building=${buildingKey}`;
 
   window.open(url, "_blank", "noopener,noreferrer");
 }
