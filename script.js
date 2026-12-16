@@ -298,10 +298,10 @@ const properties = {
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
-    totalUnits: "7戸",
-    occupiedUnits: "7戸",
+    totalUnits: "8戸",
+    occupiedUnits: "8戸",
     moveOut: "1戸",
-    futureOccupied: "7戸",
+    futureOccupied: "8戸",
     futureRate: "100%"
   },
 
