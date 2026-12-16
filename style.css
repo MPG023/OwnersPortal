@@ -4567,7 +4567,9 @@ div {
     margin-top: 2px;
     font-size: 11px;
   }
-  
+
+}   
+
   /* 建物の状況：スマホ表示 */
 @media screen and (max-width: 600px) {
   #buildingInfo {
