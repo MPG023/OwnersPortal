@@ -4567,4 +4567,102 @@ div {
     margin-top: 2px;
     font-size: 11px;
   }
+  
+  /* 建物の状況：スマホ表示 */
+@media screen and (max-width: 600px) {
+  #buildingInfo {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 8px 90px;
+  }
+
+  #buildingInfo #propertyContainer,
+  #buildingInfo .property-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #buildingInfo .card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  #buildingInfo .card-image,
+  #buildingInfo .card-info {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #buildingInfo .card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  #buildingInfo .card-button-area {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    margin: 0 0 10px;
+  }
+
+  #buildingInfo .card-button-area button {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 54px;
+    padding: 6px 3px;
+    box-sizing: border-box;
+    font-size: clamp(11px, 3.5vw, 14px);
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #buildingInfo .card-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  #buildingInfo .card-table th {
+    width: 29%;
+    padding: 8px 5px;
+    box-sizing: border-box;
+    font-size: clamp(11px, 3.5vw, 14px);
+    white-space: nowrap;
+  }
+
+  #buildingInfo .card-table td {
+    width: 71%;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    font-size: clamp(11px, 3.5vw, 14px);
+    overflow-wrap: anywhere;
+  }
+
+  #buildingInfo .summary-table {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #buildingInfo .summary-head,
+  #buildingInfo .summary-value {
+    min-width: 0;
+    padding: 8px 3px;
+    box-sizing: border-box;
+    font-size: clamp(11px, 3.5vw, 14px);
+    overflow-wrap: anywhere;
+  }
 }
