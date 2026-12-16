@@ -2171,8 +2171,8 @@ function closePhotoBuildingMenu() {
 
 function openBuildingPanorama() {
   const buildingKeys = {
-    "小松住宅": "komatsu",
-    "ルミナス・スターズ": "luminous"
+    "小松住宅": "komatsu-housing",
+    "ルミナス・スターズ": "luminous-stars"
   };
 
   const buildingKey = buildingKeys[currentPhotoBuilding];
