@@ -300,7 +300,7 @@ const properties = {
     totalBuildings: "",
     totalUnits: "7戸",
     occupiedUnits: "7戸",
-    moveOut: "0戸",
+    moveOut: "1戸",
     futureOccupied: "7戸",
     futureRate: "100%"
   },
