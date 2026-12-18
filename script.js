@@ -375,13 +375,11 @@ function showDetail(name) {
   document.getElementById("totalBuildings").textContent = item.totalBuildings;
   document.getElementById("occupiedUnits").textContent = item.occupiedUnits;
 
-  const occupancyRate = item.occupancyRate
-    ? item.occupancyRate
-    : calcOccupancyRate(
-        item.totalBuildings || item.totalUnits,
-        item.occupiedUnits
-      );
-  document.getElementById("occupancyRate").textContent = occupancyRate;
+document.getElementById("totalBuildings").textContent = item.totalUnits;
+document.getElementById("occupiedUnits").textContent = item.occupiedUnits;
+
+document.getElementById("occupancyRate").textContent =
+  calcOccupancyRate(item.totalUnits, item.occupiedUnits);
   document.getElementById("moveOut").textContent = item.moveOut;
   document.getElementById("futureOccupied").textContent = item.futureOccupied;
   document.getElementById("futureRate").textContent = item.futureRate;
@@ -973,7 +971,7 @@ openDocumentMenu('${name}');">
         <div class="summary-head">入居率</div>
 
         <div class="summary-value">
-          ${item.totalBuildings || item.totalUnits}
+         ${item.totalUnits}
         </div>
 
         <div class="summary-value">
@@ -981,10 +979,7 @@ openDocumentMenu('${name}');">
         </div>
 
         <div class="summary-value">
-          ${calcOccupancyRate(
-            item.totalBuildings || item.totalUnits,
-            item.occupiedUnits
-          )}
+        ${calcOccupancyRate(item.totalUnits, item.occupiedUnits)}
         </div>
 
       </div>
@@ -1787,14 +1782,20 @@ function loadNoticeCount(count) {
 }
 
 function calcOccupancyRate(total, occupied) {
-  const totalNum = parseInt(total);
-  const occupiedNum = parseInt(occupied);
+  const totalNum = parseInt(total, 10);
+  const occupiedNum = parseInt(occupied, 10);
 
-  if (isNaN(totalNum) || totalNum === 0) {
+  if (
+    Number.isNaN(totalNum) ||
+    totalNum <= 0 ||
+    Number.isNaN(occupiedNum)
+  ) {
     return "0%";
   }
 
-  return ((occupiedNum / totalNum) * 100).toFixed(1).replace(".0", "") + "%";
+  const rate = (occupiedNum / totalNum) * 100;
+
+  return rate.toFixed(1).replace(/\.0$/, "") + "%";
 }
 
 // お知らせの既読状態をFirestoreから読み込む（アカウント単位で共有される）
