@@ -3500,38 +3500,53 @@ function renderPaymentChart() {
   });
 }
 
-// ② 入居率（住居のみ。駐車場は対象外）
+// 入居率（propertiesの建物情報から集計）
 function renderOccupancyChart() {
   const canvas = document.getElementById("occupancyChart");
   if (!canvas || typeof Chart === "undefined") return;
 
-  const housingRows = recruitStatusData.filter((c) => c[1] === "住居");
-  const occupied = housingRows.filter((c) => c[3] === "ご入居済").length;
-  const other = housingRows.length - occupied;
+  const buildings = Object.values(properties);
+
+  const total = buildings.reduce(
+    (sum, item) => sum + parseInt(item.totalUnits, 10),
+    0
+  );
+
+  const occupied = buildings.reduce(
+    (sum, item) => sum + parseInt(item.occupiedUnits, 10),
+    0
+  );
+
+  const vacancy = Math.max(0, total - occupied);
+  const rate = total > 0 ? Math.round((occupied / total) * 100) : 0;
 
   if (occupancyChartInstance) occupancyChartInstance.destroy();
+
   occupancyChartInstance = new Chart(canvas, {
     type: "doughnut",
     data: {
       labels: ["ご入居済", "空室・募集中など"],
       datasets: [
         {
-          data: [occupied, other],
+          data: [occupied, vacancy],
           backgroundColor: ["#d4002a", "#e0e0e0"]
         }
       ]
     },
     options: {
       responsive: true,
-      plugins: { legend: { position: "bottom" } }
+      plugins: {
+        legend: {
+          position: "bottom"
+        }
+      }
     }
   });
 
   const summaryEl = document.getElementById("occupancyChartSummary");
   if (summaryEl) {
-    const total = housingRows.length;
-    const rate = total > 0 ? Math.round((occupied / total) * 100) : 0;
-    summaryEl.textContent = `入居率 ${rate}%（${occupied} / ${total}戸）`;
+    summaryEl.textContent =
+      `入居率 ${rate}%（${occupied} / ${total}戸）`;
   }
 }
 
