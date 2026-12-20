@@ -294,7 +294,7 @@ const properties = {
     office: "松本",
     staff: "鈴木  　康治",
     inspectionDate: "2026/11/27",
-    cleaningDate: "2026/12/14【除雪日:12/20】",
+    cleaningDate: "2026/12/14【除雪日：12/20】",
     contractDate: "2025/02/20",
     completion: "2026/01/31",
     totalBuildings: "",
