@@ -148,7 +148,11 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
       </details>
       <details>
         <summary>ログインパスワードをお忘れの方へ</summary>
-        <p>パスワードは安全上こちらでは確認できません。管理者へお問い合わせください。</p>
+        <p><button id="settingsResetPasswordBtn" class="settings-btn" onclick="sendPasswordResetFromSettings()">
+          <span class="material-icons">lock_reset</span>
+          パスワード再設定メールを送る
+        </button>
+        <p id="settingsPasswordMessage" class="settings-message"</p>
       </details>
     </div>
 
