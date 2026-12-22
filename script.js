@@ -457,10 +457,8 @@ async function login() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
 
-  if (!loginForm || !emailInput || !passwordInput) return;
+  if (!loginForm) return;
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -470,18 +468,17 @@ document.addEventListener("DOMContentLoaded", () => {
     login();
   });
 
-  [emailInput, passwordInput].forEach((input) => {
-    input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") return;
-      if (event.isComposing) return;
-      if (event.repeat) return;
+  loginForm.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    if (event.isComposing) return;
+    if (event.repeat) return;
 
-      event.preventDefault();
+    event.preventDefault();
+    event.stopPropagation();
 
-      if (loginForm.reportValidity()) {
-        loginForm.requestSubmit();
-      }
-    });
+    if (loginForm.reportValidity()) {
+      loginForm.requestSubmit();
+    }
   });
 });
 
