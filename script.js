@@ -457,23 +457,32 @@ async function login() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
-  if (!loginForm) return;
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (!loginForm || !emailInput || !passwordInput) return;
+
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!loginForm.reportValidity()) return;
+
     login();
   });
 
-  loginForm
-    .querySelectorAll('input[type="email"], input[type="password"]')
-    .forEach((input) => {
-      input.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" || e.isComposing) return;
+  [emailInput, passwordInput].forEach((input) => {
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      if (event.isComposing) return;
+      if (event.repeat) return;
 
-        e.preventDefault();
-        if (loginForm.reportValidity()) login();
-      });
+      event.preventDefault();
+
+      if (loginForm.reportValidity()) {
+        loginForm.requestSubmit();
+      }
     });
+  });
 });
 
 // ページ読み込み時、記憶されたメールアドレスがあれば入力欄に復元する（パスワードは復元しない）
