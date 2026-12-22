@@ -468,17 +468,29 @@ document.addEventListener("DOMContentLoaded", () => {
     login();
   });
 
-  loginForm.addEventListener("keydown", (event) => {
+  document.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
     if (event.isComposing) return;
     if (event.repeat) return;
+    if (!loginForm) return;
+
+    if (loginForm.offsetParent === null) return;
+
+    const activeElement = document.activeElement;
+
+    if (
+      activeElement !== document.getElementById("email") &&
+      activeElement !== document.getElementById("password")
+    ) {
+      return;
+    }
 
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
 
-    if (!loginForm.reportValidity()) return;
-
-    login();
+    if (loginForm.reportValidity()) {
+      loginForm.requestSubmit();
+    }
   });
 });
 
