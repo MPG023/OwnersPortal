@@ -227,6 +227,7 @@ async function fetchSecureCsv(type) {
 let readNotices = [];
 let allNoticeRows = [];
 let currentNoticeYear = 2026;
+let noticeInitialLoadPending = false;
 let currentUserUid = null;
 let currentUserEmail = null;
 let noticeLoading = false;
@@ -629,6 +630,8 @@ timeoutBlockedEvents.forEach((eventName) => {
 );
 
 document.addEventListener("DOMContentLoaded", () => {
+    noticeInitialLoadPending = true;
+  setNoticeMenuLoading(true);
   restoreRememberedLogin();
 
   const today = new Date();
@@ -836,6 +839,8 @@ async function preloadAllData() {
 
 firebase.auth().onAuthStateChanged(async (user) => {
   if (user) {
+    noticeInitialLoadPending = true;
+setNoticeMenuLoading(true);
     console.log("UID:", user.uid);
 
     localStorage.setItem("loggedIn", "true");
@@ -1783,6 +1788,38 @@ function backNoticeList() {
   showPage("noticeListPage");
 }
 
+function setNoticeMenuLoading(isLoading) {
+  const button = document.getElementById("bottomNoticeMenuButton");
+  if (!button) return;
+
+  const icon = button.querySelector(".icon-wrap > .material-icons");
+  const label = button.querySelector(":scope > span:last-child");
+
+  if (isLoading) {
+    button.onclick = () => showPage("inquiry");
+
+    if (icon) {
+      icon.textContent = "mail";
+    }
+
+    if (label) {
+      label.textContent = "お問い合わせ";
+    }
+
+    return;
+  }
+
+  button.onclick = () => showPage("noticeListPage");
+
+  if (icon) {
+    icon.textContent = "campaign";
+  }
+
+  if (label) {
+    label.textContent = "お知らせ";
+  }
+}
+
 function loadNoticeCount(count) {
   const badgeIds = ["noticeCount", "noticeCountHome"];
 
@@ -2120,6 +2157,9 @@ function selectNoticeYear(year) {
 }
 
 async function loadNotices() {
+  if (noticeInitialLoadPending) {
+    setNoticeMenuLoading(true);
+  }  
   // 通信が30秒を超えても、前回の取得結果が新しい表示を上書きしないようにする
   if (noticeLoading) return;
 
@@ -2162,6 +2202,11 @@ async function loadNotices() {
     if (!list.children.length) list.textContent = "読み込みに失敗しました。";
   } finally {
     noticeLoading = false;
+
+    if (noticeInitialLoadPending) {
+      noticeInitialLoadPending = false;
+      setNoticeMenuLoading(false);
+    }
   }
 }
 
