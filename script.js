@@ -476,9 +476,9 @@ document.addEventListener("DOMContentLoaded", () => {
     event.preventDefault();
     event.stopPropagation();
 
-    if (loginForm.reportValidity()) {
-      loginForm.requestSubmit();
-    }
+    if (!loginForm.reportValidity()) return;
+
+    login();
   });
 });
 
