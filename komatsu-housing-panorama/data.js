@@ -1,8 +1,8 @@
 var APP_DATA = {
   "scenes": [
     {
-      "id": "0-",
-      "name": "小松住宅",
+      "id": "0-img_20261224_003911_505",
+      "name": "IMG_20261224_003911_505",
       "levels": [
         {
           "tileSize": 256,
@@ -24,19 +24,19 @@ var APP_DATA = {
       ],
       "faceSize": 1520,
       "initialViewParameters": {
-        "yaw": -0.16863745263588825,
-        "pitch": -0.004260645145937048,
-        "fov": 1.5495592092183668
+        "yaw": 0.054069912563310396,
+        "pitch": -0.06704029761682762,
+        "fov": 1.2543877506952101
       },
       "linkHotspots": [],
       "infoHotspots": []
     }
   ],
-  "name": "ルミナス・スターズ",
+  "name": "小松住宅",
   "settings": {
     "mouseViewMode": "drag",
     "autorotateEnabled": true,
-    "fullscreenButton": false,
-    "viewControlButtons": false
+    "fullscreenButton": true,
+    "viewControlButtons": true
   }
 };

@@ -1,8 +1,8 @@
 var APP_DATA = {
   "scenes": [
     {
-      "id": "0-",
-      "name": "ルミナス・スターズ",
+      "id": "0-img_20261224_003924_143",
+      "name": "IMG_20261224_003924_143",
       "levels": [
         {
           "tileSize": 256,
@@ -24,9 +24,9 @@ var APP_DATA = {
       ],
       "faceSize": 1520,
       "initialViewParameters": {
-        "yaw": 0.29916268274555335,
-        "pitch": 0.01154788962240616,
-        "fov": 1.5495592092183668
+        "yaw": -0.16585847972758927,
+        "pitch": 0.019119131720970017,
+        "fov": 1.2543877506952101
       },
       "linkHotspots": [],
       "infoHotspots": []
