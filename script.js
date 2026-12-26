@@ -456,15 +456,24 @@ async function login() {
 // フォーム送信として扱うことで、ブラウザー標準の送信を使用します。
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
-  if (!loginForm) return;
+  if (!loginForm || !emailInput || !passwordInput) return;
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (loginForm.reportValidity()) login();
+  });
 
-    if (!loginForm.reportValidity()) return;
+  [emailInput, passwordInput].forEach((input) => {
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
 
-    login();
+      event.preventDefault();
+
+      if (loginForm.reportValidity()) login();
+    });
   });
 });
   
