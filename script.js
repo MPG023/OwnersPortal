@@ -453,9 +453,7 @@ async function login() {
   }
 }
 
-// フォーム送信として扱うことで、ブラウザ標準の「パスワードを保存しますか？」を
-// 正しく認識させる（ボタンのクリックイベントだけだと表示されないブラウザが多いため）。
-
+// フォーム送信として扱うことで、ブラウザー標準の送信を使用します。
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
 
@@ -468,32 +466,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     login();
   });
-
-    if (event.key !== "Enter") return;
-    if (event.isComposing) return;
-    if (event.repeat) return;
-    if (!loginForm) return;
-
-    if (loginForm.offsetParent === null) return;
-
-    const activeElement = document.activeElement;
-
-    if (
-      activeElement !== document.getElementById("email") &&
-      activeElement !== document.getElementById("password")
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    if (loginForm.reportValidity()) {
-      loginForm.requestSubmit();
-    }
-  });
 });
-
+  
 // ページ読み込み時、記憶されたメールアドレスがあれば入力欄に復元する（パスワードは復元しない）
 function restoreRememberedLogin() {
   // 以前のバージョンで保存されていた平文パスワードが端末に残っていれば削除する
