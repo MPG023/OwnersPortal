@@ -469,7 +469,6 @@ document.addEventListener("DOMContentLoaded", () => {
     login();
   });
 
-  document.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
     if (event.isComposing) return;
     if (event.repeat) return;
