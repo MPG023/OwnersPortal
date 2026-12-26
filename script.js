@@ -463,16 +463,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (loginForm.reportValidity()) login();
+
+    if (loginForm.reportValidity()) {
+      login();
+    }
   });
 
   [emailInput, passwordInput].forEach((input) => {
     input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" || event.isComposing) return;
+      if (event.key !== "Enter") return;
+      if (event.isComposing) return;
+      if (event.repeat) return;
 
       event.preventDefault();
+      event.stopPropagation();
 
-      if (loginForm.reportValidity()) login();
+      if (loginForm.reportValidity()) {
+        login();
+      }
     });
   });
 });
