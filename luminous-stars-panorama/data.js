@@ -133,6 +133,37 @@ var APP_DATA = {
     },
     {
       "id": "4-",
+      "name": "洋室",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        },
+        {
+          "tileSize": 512,
+          "size": 2048
+        }
+      ],
+      "faceSize": 1520,
+      "initialViewParameters": {
+        "yaw": -0.01718412889948695,
+        "pitch": -0.006302627015806195,
+        "fov": 1.2543877506952101
+      },
+      "linkHotspots": [],
+      "infoHotspots": []
+    },
+    {
+      "id": "5-",
       "name": "キッチン",
       "levels": [
         {
@@ -163,7 +194,7 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "5-",
+      "id": "6-",
       "name": "洗面所",
       "levels": [
         {
@@ -194,7 +225,7 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "6-",
+      "id": "7-",
       "name": "浴室",
       "levels": [
         {
@@ -225,7 +256,7 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "7-",
+      "id": "8-",
       "name": "サンルーム",
       "levels": [
         {
