@@ -118,9 +118,9 @@ async function checkMaintenanceMode() {
         ">
           ご不便をおかけして、大変申し訳ございません。<br>
           システムメンテナンスのため、現在ご利用いただけません。<br>
-          恐れ入りますが、メンテナンス終了まで今しばらくお待ちください。
-          
-          © 2026 OwnersPotal
+          恐れ入りますが、メンテナンス終了まで今しばらくお待ちください。<br>
+      　　２０２７年１月２日（土）７時００分以降に、あらためてアクセスしていただきますよう、よろしくお願いいたします。<br>
+          ©2027 OwnersPotal
         </p>
       </main>
     `;
@@ -300,9 +300,9 @@ const properties = {
     completion: "2026/01/31",
     totalBuildings: "",
     totalUnits: "8戸",
-    occupiedUnits: "8戸",
+    occupiedUnits: "7戸",
     moveOut: "1戸",
-    futureOccupied: "8戸",
+    futureOccupied: "7戸",
     futureRate: "100%"
   },
 
@@ -453,48 +453,38 @@ async function login() {
   }
 }
 
-// フォーム送信として扱うことで、ブラウザ標準の「パスワードを保存しますか？」を
-// 正しく認識させる（ボタンのクリックイベントだけだと表示されないブラウザが多いため）。
-
+// フォーム送信として扱うことで、ブラウザー標準の送信を使用します。
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
 
-  if (!loginForm) return;
+  if (!loginForm || !emailInput || !passwordInput) return;
 
   loginForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!loginForm.reportValidity()) return;
-
-    login();
+    if (loginForm.reportValidity()) {
+      login();
+    }
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter") return;
-    if (event.isComposing) return;
-    if (event.repeat) return;
-    if (!loginForm) return;
+  [emailInput, passwordInput].forEach((input) => {
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      if (event.isComposing) return;
+      if (event.repeat) return;
 
-    if (loginForm.offsetParent === null) return;
+      event.preventDefault();
+      event.stopPropagation();
 
-    const activeElement = document.activeElement;
-
-    if (
-      activeElement !== document.getElementById("email") &&
-      activeElement !== document.getElementById("password")
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    if (loginForm.reportValidity()) {
-      loginForm.requestSubmit();
-    }
+      if (loginForm.reportValidity()) {
+        login();
+      }
+    });
   });
 });
-
+  
 // ページ読み込み時、記憶されたメールアドレスがあれば入力欄に復元する（パスワードは復元しない）
 function restoreRememberedLogin() {
   // 以前のバージョンで保存されていた平文パスワードが端末に残っていれば削除する

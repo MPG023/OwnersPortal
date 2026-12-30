@@ -112,7 +112,7 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
         <label>ログインID</label>
         <div class="input-with-icon">
           <span class="material-icons">person</span>
-          <input type="email" id="email" name="username" autocomplete="username" placeholder="example@mail.com">
+          <input type="email" id="email" name="username" autocomplete="username" placeholder="example@mail.com" required>
         </div>
       </div>
 
@@ -120,7 +120,7 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
         <label>パスワード</label>
         <div class="input-with-icon">
           <span class="material-icons">lock</span>
-          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="パスワードを入力">
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="パスワードを入力" required>
         </div>
       </div>
 
@@ -312,11 +312,12 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
         <button type="button" class="mobile-menu-logout"><span class="material-icons" aria-hidden="true">logout</span>&#x30ED;&#x30B0;&#x30A2;&#x30A6;&#x30C8;</button>
       </section>
 		<span class="site-footer-copyright">
-      © 2026 OwnersPotal
+      © 2027 OwnersPotal
     </span>
 		<span class="site-footer-ssl">
       <span class="material-icons">lock</span>
-      TLS暗号化通信で保護されています。
+      暗号化プロトコルであるTLS暗号化通信で<br>
+      保護されています
     </span>
     </nav>
   </header>
@@ -483,14 +484,14 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
     <form id="inquiryForm" class="inquiry-form" onsubmit="submitInquiry(event)">
       <label for="inquiryCategory">カテゴリ</label>
       <select id="inquiryCategory" name="category" required>
-        <option value="">カテゴリを選択して下さい。</option>
-        <option value="ログインについて。">ログインについて。</option>
-        <option value="オーナーズポータル操作に関して。">オーナーズポータル操作に関して。</option>
-        <option value="ご契約に関して。">ご契約に関して。</option>
-        <option value="建物管理に関して。">建物管理に関して。</option>
-        <option value="お支払いに関して。">お支払いに関して。</option>
-        <option value="オーナー様情報に関して。">オーナー様情報に関して。</option>
-        <option value="その他。">その他。</option>
+        <option value="">カテゴリを選択して下さい</option>
+        <option value="ログインについて。">ログインについて</option>
+        <option value="オーナーズポータル操作に関して。">オーナーズポータル操作に関して</option>
+        <option value="ご契約に関して。">ご契約に関して</option>
+        <option value="建物管理に関して。">建物管理に関して</option>
+        <option value="お支払いに関して。">お支払いに関して</option>
+        <option value="オーナー様情報に関して。">オーナー様情報に関して</option>
+        <option value="その他。">その他</option>
       </select>
 
       <label for="inquirySubject">件名</label>
@@ -580,7 +581,8 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
     <table class="status-table">
       <thead>
         <tr>
-          <th>駐車場コード</th>
+          <th>駐車場<br>
+              コード</th>
           <th>募集状況</th>
           <th>入居日</th>
           <th>募集時の駐車料</th>
@@ -645,7 +647,8 @@ if (localStorage.getItem(analyticsConsentKey) === 'granted' || localStorage.getI
 <table class="status-table">
   <thead>
     <tr>
-      <th>駐車場コード</th>
+      <th>駐車場<br>
+          コード</th>
       <th>募集状況</th>
       <th>入居日</th>
       <th>募集時の駐車料</th>
@@ -1535,7 +1538,7 @@ Page 6
     <p class="notice-page-note">
       掲載されているお知らせの内容は、掲載日時点のものです。<br>
       その後変更されることがございますので、予めご了承下さい。
-      <span>※お知らせは30秒ごとに自動更新します。</span>
+      <span>※お知らせは自動更新します。</span>
     </p>
 
     <div id="noticeList" class="notice-list">読み込み中...</div>
@@ -1827,10 +1830,10 @@ Page 6
   <footer class="site-footer">
     <span class="site-footer-ssl">
       <span class="material-icons">lock</span>
-      暗号化プロトコルであるTLS暗号化通信で保護されています。
+      TLS暗号化通信で保護されています
     </span>
     <span class="site-footer-copyright">
-      © 2026 OwnersPotal
+      © 2027 OwnersPotal
     </span>
   </footer>
 
