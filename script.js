@@ -3394,7 +3394,7 @@ window.OneSignalDeferred.push(async (OneSignal) => {
   try {
     await OneSignal.init({
       appId: ONESIGNAL_APP_ID,
-      serviceWorkerPath: "OwnersPortal/OneSignalSDKWorker.js",
+      serviceWorkerPath: "/OwnersPortal/OneSignalSDKWorker.js",
       serviceWorkerParam: { scope: "/OwnersPortal/" }
     });
     oneSignalInstance = OneSignal;
