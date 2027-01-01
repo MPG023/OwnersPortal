@@ -1983,10 +1983,17 @@ function renderHomeNotices() {
     item.className = "home-notice-item";
 
     const dateElement = document.createElement("span");
-    dateElement.className = "home-notice-date";
-    dateElement.textContent = date + (time ? " " + time : "");
+   dateElement.className = "home-notice-date";
+dateElement.textContent = date + (time ? " " + time : "");
 
-    if (isNoticeNew(cols) && !readNotices.includes(id)) {
+if (isLink) {
+  const pdfIcon = document.createElement("span");
+  pdfIcon.className = "material-icons notice-pdf-icon";
+  pdfIcon.textContent = "picture_as_pdf";
+  dateElement.append(" ", pdfIcon);
+}
+
+if (isNoticeNew(cols) && !readNotices.includes(id)) {
       const badge = document.createElement("span");
       badge.className = "home-notice-new";
       badge.textContent = "新着";
