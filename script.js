@@ -1921,6 +1921,7 @@ function renderNoticeYearControls() {
 
 // ===== ホーム：最新のお知らせ5件 =====
 function getNoticeTimestamp(cols) {
+  const NOTICE_NEW_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
   const dateText = String(cols[4] || "");
   const timeText = String(cols[5] || "");
   const dateMatch = dateText.match(/(\d{4})[^\d]?(\d{1,2})[^\d]?(\d{1,2})/);
@@ -1935,6 +1936,16 @@ function getNoticeTimestamp(cols) {
     timeMatch ? Number(timeMatch[1]) : 0,
     timeMatch ? Number(timeMatch[2]) : 0
   ).getTime();
+}
+
+function isNoticeNew(cols) {
+  const timestamp = getNoticeTimestamp(cols);
+
+  if (!timestamp) return false;
+
+  const age = Date.now() - timestamp;
+
+  return age >= 0 && age <= NOTICE_NEW_PERIOD_MS;
 }
 
 function renderHomeNotices() {
@@ -1974,7 +1985,7 @@ function renderHomeNotices() {
     dateElement.className = "home-notice-date";
     dateElement.textContent = date + (time ? " " + time : "");
 
-    if (!readNotices.includes(id)) {
+    if (isNoticeNew(cols) && !readNotices.includes(id)) {
       const badge = document.createElement("span");
       badge.className = "home-notice-new";
       badge.textContent = "新着";
@@ -2032,7 +2043,7 @@ function renderNoticeList() {
     // G列（7列目・PDF・その他画像）がリンクの列
     const file = (cols[6] || "").replace(/[\u3000\u200B\uFEFF]/g, " ").trim();
 
-    const isNew = !readNotices.includes(id);
+    const isNew = isNoticeNew(cols) && !readNotices.includes(id);
     const normalizedFile = file.toLowerCase();
     const isLink =
       !!file &&
@@ -2196,10 +2207,10 @@ async function loadNotices() {
 }
 
     const unreadCount = rows.filter((cols) => {
-      const id = cols[0];
-      return !readNotices.includes(id);
-    }).length;
-
+  const id = cols[0];
+  return isNoticeNew(cols) && !readNotices.includes(id);
+}).length;
+    
     loadNoticeCount(unreadCount);
     renderNoticeList();
     renderHomeNotices();
