@@ -1920,8 +1920,9 @@ function renderNoticeYearControls() {
 }
 
 // ===== ホーム：最新のお知らせ5件 =====
+const NOTICE_NEW_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
+
 function getNoticeTimestamp(cols) {
-  const NOTICE_NEW_PERIOD_MS = 30 * 24 * 60 * 60 * 1000;
   const dateText = String(cols[4] || "");
   const timeText = String(cols[5] || "");
   const dateMatch = dateText.match(/(\d{4})[^\d]?(\d{1,2})[^\d]?(\d{1,2})/);
