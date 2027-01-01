@@ -228,6 +228,7 @@ async function fetchSecureCsv(type) {
 let readNotices = [];
 let allNoticeRows = [];
 let currentNoticeYear = 2026;
+let noticeYearInitialized = false;
 let noticeInitialLoadPending = false;
 let currentUserUid = null;
 let currentUserEmail = null;
@@ -2179,6 +2180,20 @@ async function loadNotices() {
       .filter((cols) => cols.some((value) => String(value).trim() !== ""))
       .reverse();
     allNoticeRows = rows;
+
+    if (!noticeYearInitialized) {
+  const availableYears = allNoticeRows
+    .map((cols) => getNoticeYear(cols[4]))
+    .filter((year) => year !== null);
+
+  if (availableYears.length > 0) {
+    currentNoticeYear = Math.max(...availableYears);
+  } else {
+    currentNoticeYear = new Date().getFullYear();
+  }
+
+  noticeYearInitialized = true;
+}
 
     const unreadCount = rows.filter((cols) => {
       const id = cols[0];
