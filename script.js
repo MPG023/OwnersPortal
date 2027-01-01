@@ -4566,3 +4566,23 @@ async function loadReceipts(forceRefresh) {
 
 // 保存された文字サイズをページ表示時に適用
 applyFontSize(localStorage.getItem("ownersPortalFontSize") || "small");
+
+// Enterログイン機構20270102↓
+
+// ログイン画面では、入力欄にカーソルがなくても Enter でログインする
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing || event.repeat) return;
+
+  // ボタンやリンクなどを選択中のときは、本来の動作を優先する
+  if (event.target !== document.body) return;
+
+  const loginPage = document.getElementById("loginPage");
+  if (getComputedStyle(loginPage).display === "none") return;
+
+  // 利用規約を開いているときは何もしない
+  const terms = document.getElementById("termsModal");
+  if (getComputedStyle(terms).display !== "none") return;
+
+  event.preventDefault();
+  document.getElementById("loginForm").requestSubmit(); // ログインボタンと同じ動作
+});
